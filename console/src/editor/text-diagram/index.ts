@@ -100,6 +100,7 @@ export const ExtensionTextDiagram = Node.create<TextDiagramOptions>({
   },
   addOptions() {
     return {
+      HTMLAttributes: {},
       ...this.parent?.(),
       getToolboxItems({ editor }: { editor: Editor }) {
         return [
