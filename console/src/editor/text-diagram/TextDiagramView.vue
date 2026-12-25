@@ -304,9 +304,16 @@ function onEditorChange(value: string) {
   }
 
   .text-diagram-code {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     min-height: calc(var(--ui-control-height-md) * 8);
     border-right: 1px solid var(--ui-color-border);
+  }
+
+  .text-diagram-code > .codemirror-wrapper {
+    flex: 1;
+    min-height: 0;
   }
 
   .text-diagram-preview {
