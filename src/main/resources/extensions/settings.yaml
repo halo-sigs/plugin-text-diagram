@@ -11,7 +11,7 @@ spec:
           name: dark_class_selector
           label: 暗黑模式的选择器
           value: "html[class~=dark]"
-          help: 用于匹配暗黑模式的CSS选择器
+          help: 用于匹配暗黑模式的CSS选择器，页面根元素存在 data-theme 时优先使用 data-theme
         - $formkit: text
           name: mermaid_selector
           label: mermaid-CSS选择器
