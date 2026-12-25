@@ -2,10 +2,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "rsbuild build --env-mode development --watch",
-    "build": "rsbuild build",
-    "type-check": "vue-tsc --noEmit -p tsconfig.json --composite false",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore"
+    "build": "run-p type-check \"build-only {@}\" --",
+    "build-only": "vite build",
+    "dev": "vite build --watch --mode=development",
+    "lint:oxlint": "oxlint . --fix",
+    "lint:eslint": "eslint . --fix --cache",
+    "lint": "run-s \"lint:*\"",
+    "format": "prettier --write --experimental-cli src/",
+    "test:unit": "vitest --passWithNoTests",
+    "type-check": "vue-tsc --build"
   },
   "dependencies": {
     "@halo-dev/api-client": "2.28.0",
@@ -24,21 +29,33 @@
     "@halo-dev/ui-plugin-bundler-kit": "2.28.0",
     "@iconify-json/ic": "^1.2.4",
     "@iconify-json/simple-icons": "^1.2.79",
-    "@rsbuild/core": "^1.6.0",
-    "@rsbuild/plugin-vue": "^1.2.0",
-    "@rushstack/eslint-patch": "^1.11.0",
-    "@types/node": "^16.18.126",
+    "@tsconfig/node24": "^24.0.4",
+    "@types/jsdom": "^28.0.3",
+    "@types/node": "^24.13.3",
     "@types/pako": "^2.0.3",
-    "@vue/eslint-config-prettier": "^7.1.0",
-    "@vue/eslint-config-typescript": "^11.0.3",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitest/eslint-plugin": "^1.6.23",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.4.11",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^8.57.1",
-    "eslint-plugin-vue": "^9.33.0",
-    "prettier": "^2.8.8",
-    "sass": "^1.89.2",
-    "typescript": "~5.9.3",
-    "unplugin-icons": "^22.1.0",
-    "vue-tsc": "^2.2.12"
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-oxlint": "~1.77.0",
+    "eslint-plugin-vue": "~10.9.2",
+    "jiti": "^2.7.0",
+    "jsdom": "^30.0.1",
+    "npm-run-all2": "^9.0.2",
+    "oxlint": "~1.77.0",
+    "prettier": "3.9.6",
+    "sass": "^1.102.0",
+    "typescript": "~6.0.0",
+    "unplugin-icons": "^23.0.1",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10",
+    "vue-tsc": "^3.3.7"
   },
-  "packageManager": "pnpm@10.12.1"
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

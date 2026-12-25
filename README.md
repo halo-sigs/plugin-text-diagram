@@ -30,6 +30,8 @@
    
    example：`html[class~=dark],html[data-color-scheme=dark]`
 
+   页面根元素存在 `data-theme="dark"` 或 `data-theme="light"` 时，插件会优先使用该值。
+
 3. mermaid_selector
 
    CSS-Selector语法，用来查找渲染的mermaid-Dom。
@@ -39,6 +41,10 @@
    example：`.class1,.class2`
 
 ## 开发环境
+
+- Java 21+
+- Node.js >=22.12.0
+- pnpm
 
 ```bash
 git clone git@github.com:halo-sigs/plugin-text-diagram.git
@@ -52,33 +58,24 @@ git clone git@github.com:{your_github_id}/plugin-text-diagram.git
 cd path/to/plugin-text-diagram
 ```
 
-```bash
-# macOS / Linux
-./gradlew pnpmInstall
+启动 Halo 开发服务器：
 
-# Windows
-./gradlew.bat pnpmInstall
+```bash
+./gradlew haloServer
 ```
 
+开发前端（另开一个终端）：
+
 ```bash
-# macOS / Linux
+cd console
+pnpm install
+pnpm dev
+```
+
+构建插件：
+
+```bash
 ./gradlew build
-
-# Windows
-./gradlew.bat build
 ```
 
-修改 Halo 配置文件：
-
-```yaml
-halo:
-  plugin:
-    runtime-mode: development
-    classes-directories:
-      - "build/classes"
-      - "build/resources"
-    lib-directories:
-      - "libs"
-    fixedPluginPath:
-      - "/path/to/plugin-text-diagram"
-```
+构建完成后，可以在 `build/libs` 目录找到插件 JAR 文件。

@@ -172,7 +172,7 @@ watch(
   () => [props.node?.attrs.content, props.node?.attrs.type],
   () => {
     renderPreview();
-  }
+  },
 );
 
 // text diagram editor

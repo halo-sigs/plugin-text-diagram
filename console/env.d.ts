@@ -1,11 +1,2 @@
-/// <reference types="@rsbuild/core" />
-
-export {};
-
-declare module "*.vue" {
-  // NOTE: ts-loader
-  import { defineComponent } from "vue";
-
-  const component: ReturnType<typeof defineComponent>;
-  export default component;
-}
+/// <reference types="vite/client" />
+/// <reference types="unplugin-icons/types/vue" />

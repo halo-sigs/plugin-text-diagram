@@ -11,7 +11,7 @@ import { markRaw } from "vue";
 import icon from "~icons/simple-icons/diagramsdotnet";
 
 export type TextDiagramOptions = {
-  HTMLAttributes: Record<string, any>;
+  HTMLAttributes: Record<string, unknown>;
 };
 
 export const ExtensionTextDiagram = Node.create<TextDiagramOptions>({
