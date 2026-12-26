@@ -7,7 +7,8 @@ public class JSInjector {
             <script>
                 document.addEventListener("DOMContentLoaded", function() {
                   const postBody = document.body
-                  let darkModel = document.querySelector('%s')
+                  const dataTheme = document.documentElement.dataset.theme
+                  const darkModel = dataTheme === 'dark' || (dataTheme !== 'light' && Boolean(document.querySelector('%s')))
                   mermaid.initialize({
                     startOnLoad: false,
                     theme: darkModel?'dark':'default'

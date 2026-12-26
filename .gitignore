@@ -10,6 +10,13 @@ logs/
 !gradle/wrapper/gradle-wrapper.jar
 bin/
 
+### Node
+node_modules/
+.eslintcache
+*.tsbuildinfo
+coverage/
+*.timestamp-*-*.mjs
+
 ### STS ###
 .apt_generated
 .classpath
@@ -63,7 +70,9 @@ nbdist/
 *.rar
 
 ### VSCode
-.vscode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 ### Local file
 application-local.yml
@@ -72,5 +81,6 @@ application-local.properties
 
 /console/node_modules/
 /workplace/
-/src/main/resources/console/
+/src/main/resources/ui/
 /src/main/resources/static/mermaid.min.js
+/src/main/resources/static/mermaid.min.js.LICENSE.txt

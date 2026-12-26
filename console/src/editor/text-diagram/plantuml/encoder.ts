@@ -12,7 +12,6 @@ export function compress(s: string) {
   // Encoded in UTF-8
   // const utf8 = unescape(encodeURIComponent(s));
   const utf8 = new TextEncoder().encode(s);
-  console.log("UTF-8:" + utf8);
   // Compressed using Deflate algorithm
   const deflate = pako.deflateRaw(utf8, {
     level: 9,
@@ -34,12 +33,13 @@ export function compress(s: string) {
 function encode64(data: Uint8Array) {
   let r = "";
   for (let i = 0; i < data.length; i += 3) {
+    const first = data[i]!;
     if (i + 2 == data.length) {
-      r += append3bytes(data[i], data[i + 1], 0);
+      r += append3bytes(first, data[i + 1]!, 0);
     } else if (i + 1 == data.length) {
-      r += append3bytes(data[i], 0, 0);
+      r += append3bytes(first, 0, 0);
     } else {
-      r += append3bytes(data[i], data[i + 1], data[i + 2]);
+      r += append3bytes(first, data[i + 1]!, data[i + 2]!);
     }
   }
   return r;
