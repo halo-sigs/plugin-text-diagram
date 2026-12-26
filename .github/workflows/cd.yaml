@@ -18,3 +18,4 @@ jobs:
       java-version: "21"
       app-id: app-ahBRi
       ui-path: "console"
+      sync-github-readme: true
